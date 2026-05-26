@@ -1,443 +1,480 @@
 <template>
-    <header clas="layout-container">
-    <h1>Cadastro de EPIs</h1>
+  <div class="layout-container">
+
+    <!-- HEADER -->
+    <header class="page-header">
+      <h1>Cadastro de EPIs</h1>
     </header>
+
     <main class="content">
 
+      <!-- FORMULÁRIO -->
       <section class="card-form">
+
         <div class="card-header">
-          <h3>{{ editandoId ? 'Alterar Registro' : 'Novo Funcionário' }}</h3>
+          <h3>
+            {{ editandoId ? 'Alterar Registro' : 'Novo cadastro' }}
+          </h3>
         </div>
 
         <form @submit.prevent="salvar" class="main-form">
 
-          <div class="form-row">
+          <!-- LINHA 1 -->
+          <div class="form-row two-columns">
+
             <div class="form-group">
-              <label for="nome">Descrição do EPI</label>
+              <label for="nome">Nome do EPI</label>
+
               <input
                 v-model="form.nome"
                 type="text"
                 id="nome"
-                placeholder="Ex. Capacete de Segurança"
                 required
               />
             </div>
 
             <div class="form-group">
               <label for="modelo">Modelo</label>
+
               <input
-                v-model="form.cpf"
+                v-model="form.modelo"
                 type="text"
-                id="cpf"
-                placeholder="Ex: 123.456.789-00"
+                id="modelo"
                 required
               />
             </div>
+
           </div>
 
-            <div class="form-row">
+          <!-- LINHA 2 -->
+          <div class="form-row one-column">
+
             <div class="form-group">
-              <label for="dataDeNascimento">Data de Nascimento</label>
+              <label for="descricao">Descrição</label>
+
               <input
-                v-model="form.dataDeNascimento"
+                v-model="form.descricao"
                 type="text"
-                id="dataDeNascimento"
-                placeholder="Ex: 01/01/1990"
+                id="descricao"
                 required
               />
             </div>
 
-            <div class="form-group">
-              <label for="telefone">Telefone</label>
-              <input
-                v-model="form.telefone"
-                type="text"
-                id="telefone"
-                placeholder="Ex: (11) 99999-9999"
-                required
-              />
-            </div>
-
-            <div class="form-group">
-              <label for="email">Email</label>
-              <input
-                v-model="form.email"
-                type="email"
-                id="email"
-                placeholder="Ex: joao.silva@empresa.com"
-                required
-              />
-            </div>
           </div>
 
-          <div class="form-row">
-            <div class="form-group">
-              <label for="setor">Setor</label>
-              <input
-                v-model="form.setor"
-                type="text"
-                id="setor"
-                placeholder="Ex: Manutenção"
-                required
-              />
-            </div>
-
-            <div class="form-group">
-              <label for="cargo">Cargo</label>
-              <input
-                v-model="form.cargo"
-                type="text"
-                id="cargo"
-                placeholder="Ex: Pedreiro"
-                required
-              />
-            </div>
-          </div>
-
+          <!-- BOTÕES -->
           <div class="action-bar">
-            <button type="submit" class="btn btn-primary">
-              {{ editandoId ? 'Atualizar Dados' : 'Finalizar Cadastro' }}
+
+            <button
+              type="submit"
+              class="btn-save"
+            >
+              {{ editandoId ? 'Atualizar' : 'Salvar' }}
             </button>
 
             <button
               v-if="editandoId"
               type="button"
               @click="cancelarEdicao"
-              class="btn btn-outline"
+              class="btn-cancel"
             >
               Cancelar
             </button>
+
           </div>
 
         </form>
+
       </section>
 
+      <!-- TABELA -->
       <section class="card-table">
+
         <table class="styled-table">
+
           <thead>
             <tr>
-              <th class="text-center">Matrícula</th>
-              <th class="text-center">Colaborador</th>
-              <th class="text-center">CPF</th>
-              <th class="text-center">Data de Nascimento</th>
-              <th class="text-center">Telefone</th>
-              <th class="text-center">Email</th>  
-              <th class="text-center">Setor / Cargo</th>
-              <th class="text-center">Gerenciar</th>
+              <th>Código</th>
+              <th>Nome</th>
+              <th>Modelo</th>
+              <th>Descrição</th>
+              <th>Ações</th>
             </tr>
           </thead>
 
           <tbody>
-            <tr v-for="f in se1" :key="f.e1_mat">
-              <td>
-                <span class="text-bold">{{ f.e1_mat }}</span>
-              </td>
 
-              <td>{{ f.e1_nome }}</td>
-              <td>{{ f.e1_cpf }}</td>
-              <td>{{ f.e1_dtnasc }}</td>
-              <td>{{ f.e1_tel }}</td>
-              <td>{{ f.e1_email }}</td>
-              <td>
-                <span class="badge">{{ f.e1_setor }}</span>
-                <span class="cargo-text">{{ f.e1_cargo }}</span>
-              </td>
+            <tr
+              v-for="e in se2"
+              :key="e.e2_codipi"
+            >
+              <td>{{ e.e2_codipi }}</td>
+              <td>{{ e.e2_nome }}</td>
+              <td>{{ e.e2_modelo }}</td>
+              <td>{{ e.e2_desc }}</td>
 
-              <td class="text-center">
+              <td class="actions">
+
                 <button
-                  @click="prepararEdicao(f)"
+                  @click="prepararEdicao(e)"
                   class="btn-action edit"
                 >
                   Editar
                 </button>
 
                 <button
-                  @click="excluir(f.e1_mat)"
+                  @click="excluir(e.e2_codipi)"
                   class="btn-action delete"
                 >
                   Excluir
                 </button>
+
               </td>
             </tr>
+
           </tbody>
+
         </table>
+
       </section>
 
     </main>
 
+  </div>
 </template>
 
 <script>
 export default {
-    name: 'SE1'
+  name: 'SE2'
 }
 </script>
 
 <script setup>
 import { ref, reactive, onMounted } from 'vue'
 import { useSupabase } from '../composable/useSupabase'
+
 const { supabase } = useSupabase()
- 
-// Variáveis que controlam os dados na tela
-const se1 = ref([])
+
+const se2 = ref([])
 const editandoId = ref(null)
 
+/* FORMULÁRIO */
 const form = reactive({
-  matricula: '',
+  codigo: '',
   nome: '',
-  cpf: '',
-  dataDeNascimento: '',
-  telefone: '',
-  email: '',
-  setor: '',
-  cargo: ''
+  modelo: '',
+  descricao: ''
 })
 
-// Busca os dados do Supabase
+/* CARREGAR DADOS */
 const carregar = async () => {
+
   const { data, error } = await supabase
-    .from('se1')
+    .from('se2')
     .select('*')
-    .order('e1_mat', { ascending: true })
+    .order('e2_codipi', { ascending: true })
 
   if (error) {
     console.error('Erro ao carregar:', error.message)
     return
   }
 
-  se1.value = data || []
+  se2.value = data || []
 }
 
-// Salva um novo ou atualiza um existente
+/* SALVAR */
 const salvar = async () => {
+
+  const payload = {
+    e2_nome: form.nome,
+    e2_modelo: form.modelo,
+    e2_desc: form.descricao
+  }
+
+  let error = null
+
+  /* UPDATE */
   if (editandoId.value) {
-    await supabase
-      .from('se1')
-      .update(form)
-      .eq('e1_mat', editandoId.value)
+
+    const response = await supabase
+      .from('se2')
+      .update(payload)
+      .eq('e2_codipi', Number(editandoId.value))
+
+    error = response.error
+
   } else {
-    await supabase
-      .from('se1')
-      .insert([form])
+
+    /* INSERT */
+    const response = await supabase
+      .from('se2')
+      .insert([payload])
+
+    error = response.error
+  }
+
+  if (error) {
+    console.error(error.message)
+    alert(error.message)
+    return
   }
 
   cancelarEdicao()
   carregar()
 }
 
-// Prepara o formulário para edição ao clicar no botão
-const prepararEdicao = (f) => {
-  editandoId.value = f.e1_mat
+/* EDITAR */
+const prepararEdicao = (e) => {
+
+  editandoId.value = e.e2_codipi
 
   Object.assign(form, {
-    nome: f.e1_nome,
-    matricula: f.e1_mat,
-    cpf: f.e1_cpf,
-    dataDeNascimento: f.e1_dtnasc,
-    telefone: f.e1_tel,
-    email: f.e1_email,
-    setor: f.e1_setor,
-    cargo: f.e1_cargo
+    codigo: e.e2_codipi,
+    nome: e.e2_nome,
+    modelo: e.e2_modelo,
+    descricao: e.e2_desc
   })
 }
 
-// Deleta um registro
-const excluir = async (e1_mat) => {
+/* EXCLUIR */
+const excluir = async (e2_codipi) => {
+
   const confirmar = confirm(
-    'Deseja realmente remover este registro?'
+    'Deseja realmente excluir este EPI?'
   )
 
   if (!confirmar) return
 
-  await supabase
-    .from('se1')
+  const { error } = await supabase
+    .from('se2')
     .delete()
-    .eq('e1_mat', e1_mat)
+    .eq('e2_codipi', Number(e2_codipi))
+
+  if (error) {
+    console.error(error.message)
+    alert(error.message)
+    return
+  }
 
   carregar()
 }
 
-// Limpa o formulário e sai do modo de edição
+/* CANCELAR EDIÇÃO */
 const cancelarEdicao = () => {
+
   editandoId.value = null
 
   Object.assign(form, {
+    codigo: '',
     nome: '',
-    matricula: '',
-    cpf: '',
-    dataDeNascimento: '',
-    telefone: '',
-    setor: '',
-    cargo: '',
-    email: ''
+    modelo: '',
+    descricao: ''
   })
 }
 
-// Inicia a busca de dados assim que a tela abre
+/* INICIALIZAÇÃO */
 onMounted(carregar)
 </script>
 
 <style scoped>
+
 .layout-container {
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 40px 20px;
-  background-color: #f8fafc;
+  width: 100%;
   min-height: 100vh;
+  background: #dfe3e8;
+  padding: 18px;
+  box-sizing: border-box;
 }
 
-.header-section {
-  margin-bottom: 30px;
+/* HEADER */
+
+.page-header {
+  background: #cfd4d9;
+  padding: 10px 16px;
+  margin-bottom: 12px;
 }
 
-.header-section h1 {
-  color: #0f172a;
-  font-size: 1.8rem;
+.page-header h1 {
+  margin: 0;
+  font-size: 30px;
+  color: #2b2f33;
+  font-weight: 700;
 }
 
-.header-section p {
-  color: #64748b;
+/* CONTENT */
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
+
+/* CARDS */
 
 .card-form,
 .card-table {
-  background: #ffffff;
-  border-radius: 12px;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-  margin-bottom: 30px;
+  background: #efefef;
   overflow: hidden;
 }
 
+/* HEADER CARD */
+
 .card-header {
-  background-color: #f8fafc;
-  padding: 16px 24px;
-  border-bottom: 1px solid #e2e8f0;
+  background: #e5e5e5;
+  padding: 10px 14px;
+  border-bottom: 1px solid #d5d5d5;
 }
 
+.card-header h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #222;
+  font-weight: 600;
+}
+
+/* FORM */
+
 .main-form {
-  padding: 24px;
+  padding: 16px;
 }
 
 .form-row {
   display: grid;
-  grid-template-columns: 2fr 4fr;
-  gap: 10px;
-  margin-bottom: 20px;
+  gap: 28px;
+  margin-bottom: 16px;
+}
+
+.two-columns {
+  grid-template-columns: 1fr 1fr;
+}
+
+.one-column {
+  grid-template-columns: 1fr;
 }
 
 .form-group {
   display: flex;
   flex-direction: column;
+}
+
+.form-group label {
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: #222;
+  font-weight: 600;
+}
+
+.form-group input {
+  height: 38px;
+  border: 1px solid #9a9a9a;
+  border-radius: 6px;
+  padding: 0 12px;
+  background: #f7f7f7;
+  font-size: 14px;
+  color: #222;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #5f6b7a;
+  background: white;
+}
+
+/* BOTÕES */
+
+.action-bar {
+  margin-top: 10px;
+  display: flex;
   gap: 10px;
 }
 
-label {
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: #475569;
-}
-
-input {
-  padding: 12px;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  font-size: 1rem;
-}
-
-input:focus {
-  outline: none;
-  border-color: #2563eb;
-  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
-}
-
-.action-bar {
-  display: flex;
-  gap: 0px;
-}
-
-.btn {
-  padding: 12px 24px;
-  border-radius: 8px;
+.btn-save {
+  width: 110px;
+  height: 40px;
+  border: none;
+  border-radius: 6px;
+  background: #1f242a;
+  color: white;
+  font-size: 15px;
   font-weight: 600;
   cursor: pointer;
 }
 
-.btn-primary {
-  background: #2563eb;
-  color: white;
-  border: none;
+.btn-cancel {
+  width: 110px;
+  height: 40px;
+  border: 1px solid #8f8f8f;
+  border-radius: 6px;
+  background: white;
+  color: #333;
+  cursor: pointer;
 }
 
-.btn-outline {
-  background: white;
-  color: #64748b;
-  border: 1px solid #cbd5e1;
-}
+/* TABELA */
 
 .styled-table {
-  width:100%;
+  width: 100%;
   border-collapse: collapse;
 }
 
+.styled-table thead {
+  background: #d8d8d8;
+}
+
 .styled-table th {
-  background-color: #f1f5f9;
-  padding: 16px 55px;
-  text-align: center;
-  font-size: 0.75rem;
-  color: #64748b;
-  text-transform: uppercase;
+  padding: 14px;
+  text-align: left;
+  font-size: 14px;
+  color: #3a3a3a;
+  font-weight: 700;
 }
 
 .styled-table td {
-  padding: 16px 24px;
-  border-top: 1px solid #f1f5f9;
-  font-size: 0.95rem;
+  padding: 16px 14px;
+  background: #efefef;
+  border-top: 1px solid #d5d5d5;
+  font-size: 14px;
+  color: #2c2c2c;
 }
 
-.text-bold {
-  font-weight: 600;
-  color: #1e293b;
+.styled-table tbody tr:nth-child(even) td {
+  background: #e3e3e3;
 }
 
-.badge {
-  background: #dbeafe;
-  color: #1d4ed8;
-  padding: 4px 10px;
-  border-radius: 12px;
-  font-size: 0.75rem;
-  font-weight: 700;
-  margin-right: 10px;
-}
+/* AÇÕES */
 
-.cargo-text {
-  color: #64748b;
-  font-size: 0.85rem;
+.actions {
+  display: flex;
+  gap: 8px;
 }
 
 .btn-action {
-  background: none;
   border: none;
-  font-weight: 700;
+  background: none;
   cursor: pointer;
+  font-weight: 600;
 }
 
 .edit {
   color: #2563eb;
-  margin-right: 0px;
 }
 
 .delete {
-  color: #ef4444;
+  color: #dc2626;
 }
 
-.text-center {
-  text-align: center;
-}
+/* RESPONSIVO */
 
 @media (max-width: 768px) {
-  .form-row {
-    grid-template-columns: fr;
+
+  .two-columns {
+    grid-template-columns: 1fr;
   }
+
+  .styled-table {
+    display: block;
+    overflow-x: auto;
+  }
+
 }
 </style>

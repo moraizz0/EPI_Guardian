@@ -3,10 +3,13 @@
     <aside class="sidebar">
     <div class="logo-container">
       <img src="../assets/armor.png" alt="Logo" class="logo-image" />
+    </div>
+    <div>
       <h1 class="logo">
-      EPI Guardian
+        EPI Guardian
       </h1>
     </div>
+
 
     <nav class="menu">
       <RouterLink to="/dashboard/funcionarios" class="menu-item" active-class="active">
@@ -101,21 +104,25 @@ async function sair() {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-
-  margin-bottom: 50px;
+  gap: 10px;
+  margin-bottom: 10px;
 }
 
 .logo-image{
-  width: 60px;
+  width: 100px;
   height: auto;
 }
 
 .logo{
   font-size: 25px;
-  font-weight: 700;
+  font-weight: 500;
   color: #f8f9fa;
   margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 15px;
 }
 
 
