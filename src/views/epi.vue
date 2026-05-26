@@ -176,7 +176,6 @@ export default {
 <script setup>
 import { ref, reactive, onMounted } from 'vue'
 import { useSupabase } from '../composable/useSupabase'
-
 const { supabase } = useSupabase()
  
 // Variáveis que controlam os dados na tela

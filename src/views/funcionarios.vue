@@ -89,7 +89,7 @@
                 v-model="form.setor"
                 type="text"
                 id="setor"
-                placeholder="Ex: Manutenção"
+                placeholder="Ex: 1"
                 required
               />
             </div>
@@ -100,7 +100,7 @@
                 v-model="form.cargo"
                 type="text"
                 id="cargo"
-                placeholder="Ex: Pedreiro"
+                placeholder="Ex: Analista de TI"
                 required
               />
             </div>
@@ -398,7 +398,7 @@ input:focus {
   padding: 16px 55px;
   text-align: center;
   font-size: 0.75rem;
-  color: #64748b;
+  color: #0f0f0f;
   text-transform: uppercase;
 }
 

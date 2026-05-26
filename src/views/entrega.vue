@@ -1,12 +1,12 @@
 <template>
     <div>
-    <h1>Página reports </h1>
-    <p>Conteúdo da página reports.</p>
+    <h1>Página entrega </h1>
+    <p>Conteúdo da página entrega.</p>
     </div>
 </template>
 
 <script>
 export default {
-    name: 'entregas'
+    name: 'entrega'
 }
 </script>
