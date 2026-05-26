@@ -24,13 +24,14 @@
         <span>Entregas de EPI</span>
       </RouterLink>
 
+      <RouterLink to="/dashboard/estoque" class="menu-item" active-class="active">
+        <span>Estoque</span>
+      </RouterLink>
+
       <RouterLink to="/dashboard/relatorios" class="menu-item" active-class="active">
         <span>Relatório</span>
       </RouterLink>
 
-      <RouterLink to="/dashboard/estoque" class="menu-item" active-class="active">
-        <span>Estoque</span>
-      </RouterLink>
     </nav>
 
   <!-- botão de sair -->
