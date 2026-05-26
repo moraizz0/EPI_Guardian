@@ -5,8 +5,8 @@ import epi from '../views/epi.vue'
 import entrega from '../views/entrega.vue'
 import funcionarios from '../views/funcionarios.vue' 
 import estoque from '../views/estoque.vue' 
-import menu from '../components/menu.vue'
 import relatorios from '../views/relatorios.vue'
+import menu from '../components/Menu.vue'
 import { useSupabase } from '../composable/useSupabase'
 
 const routes = [
