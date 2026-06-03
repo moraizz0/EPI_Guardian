@@ -470,7 +470,10 @@ const formatarData = (data) => {
 
   return new Date(data)
     .toLocaleDateString(
-      'pt-BR'
+      'pt-BR',
+      {
+        timeZone: 'UTC'
+      }
     )
 }
 
