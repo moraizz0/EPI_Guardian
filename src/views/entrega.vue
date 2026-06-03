@@ -29,22 +29,23 @@
 
               <input
                 v-model="form.matricula"
-                type="number"
+                type="text"
+                inputmode="numeric"
                 id="matricula"
                 required
               />
             </div>
 
             <div class="form-group">
-              <label for="assinatura">
+              <label for="funcionario">
                 Nome
               </label>
 
               <input
-                v-model="form.assinatura"
+                v-model="form.nomefunc"
                 type="text"
-                id="assinatura"
-                required
+                id="funcionario"
+                readonly
               />
             </div>
 
@@ -60,7 +61,8 @@
 
               <input
                 v-model="form.codEpi"
-                type="number"
+                type="text"
+                inputmode="numeric"
                 id="codEpi"
                 required
               />
@@ -75,6 +77,7 @@
                 v-model="form.descricao"
                 type="text"
                 id="descricao"
+                readonly
               />
             </div>
 
@@ -92,6 +95,8 @@
                 v-model="form.quantidade"
                 type="number"
                 id="quantidade"
+                min="1"
+                step="1"
                 required
               />
             </div>
@@ -159,7 +164,7 @@
               :key="e.e3_id"
             >
               <td>{{ e.e3_matfunc }}</td>
-              <td>{{ e.e3_assinatura }}</td>
+              <td>{{ e.e3_nomefunc }}</td>
               <td>{{ e.e3_codipi }}</td>
               <td>{{ e.e3_quant }}</td>
               <td>{{ formatarData(e.e3_dtentreg) }}</td>
@@ -201,76 +206,180 @@ export default {
 </script>
 
 <script setup>
-import { ref, reactive, onMounted } from 'vue'
+import {
+  ref,
+  reactive,
+  onMounted,
+  watch
+} from 'vue'
+
 import { useSupabase } from '../composable/useSupabase'
 
 const { supabase } = useSupabase()
 
 const se3 = ref([])
+const funcionarios = ref([])
+const epis = ref([])
+
 const editandoId = ref(null)
 
 /* FORM */
 const form = reactive({
   matricula: '',
-  assinatura: '',
+  nomefunc: '',
   codEpi: '',
   descricao: '',
   quantidade: '',
   dataEntrega: ''
 })
 
+/* GATILHO FUNCIONÁRIO E EPI*/
+watch(
+  () => form.matricula,
+  (matricula) => {
+
+    if (
+      !matricula ||
+      funcionarios.value.length === 0
+    ) {
+      form.nomefunc = ''
+      return
+    }
+
+    const funcionario =
+      funcionarios.value.find(
+        f =>
+          Number(f.e1_mat) ===
+          Number(matricula)
+      )
+
+    form.nomefunc =
+      funcionario?.e1_nome || ''
+  }
+)
+
+watch(
+  () => form.codEpi,
+  (codigo) => {
+
+    if (
+      !codigo ||
+      epis.value.length === 0
+    ) {
+      form.descricao = ''
+      return
+    }
+
+    const epi =
+      epis.value.find(
+        e =>
+          Number(e.e2_codipi) ===
+          Number(codigo)
+      )
+
+    form.descricao =
+      epi?.e2_desc || ''
+  }
+)
+
 /* CARREGAR */
 const carregar = async () => {
 
-  const { data, error } = await supabase
-    .from('se3')
-    .select('*')
-    .order('e3_dtentreg', { ascending: false })
+  const [
+    entregasRes,
+    funcionariosRes,
+    episRes
+  ] = await Promise.all([
 
-  if (error) {
-    console.error(error.message)
-    return
+    supabase
+      .from('se3')
+      .select('*')
+      .order('e3_dtentreg', {
+        ascending: false
+      }),
+
+    supabase
+      .from('se1')
+      .select('*'),
+
+    supabase
+      .from('se2')
+      .select('*')
+  ])
+
+  if (entregasRes.error) {
+    console.error(
+      entregasRes.error.message
+    )
   }
 
-  se3.value = data || []
+  se3.value =
+    entregasRes.data || []
+
+  funcionarios.value =
+    funcionariosRes.data || []
+
+  epis.value =
+    episRes.data || []
 }
 
 /* SALVAR */
 const salvar = async () => {
 
   const payload = {
-    e3_matfunc: Number(form.matricula),
-    e3_assinatura: form.assinatura,
-    e3_codipi: Number(form.codEpi),
-    e3_quant: Number(form.quantidade),
-    e3_dtentreg: form.dataEntrega
+
+    e3_matfunc:
+      Number(form.matricula),
+
+    e3_nomefunc:
+      form.nomefunc,
+
+    e3_codipi:
+      Number(form.codEpi),
+
+    e3_quant:
+      Number(form.quantidade),
+
+    e3_dtentreg:
+      form.dataEntrega
   }
 
   let error = null
 
-  /* UPDATE */
   if (editandoId.value) {
 
-    const response = await supabase
-      .from('se3')
-      .update(payload)
-      .eq('e3_id', editandoId.value)
+    const response =
+      await supabase
+        .from('se3')
+        .update(payload)
+        .eq(
+          'e3_id',
+          editandoId.value
+        )
 
     error = response.error
 
   } else {
 
-    /* INSERT */
-    const response = await supabase
-      .from('se3')
-      .insert([payload])
+    const response =
+      await supabase
+        .from('se3')
+        .insert([payload])
 
     error = response.error
   }
 
   if (error) {
-    console.error(error.message)
-    alert(error.message)
+
+    console.error(
+      error.message
+    )
+
+    alert(
+      'Erro ao salvar: ' +
+      error.message
+    )
+
     return
   }
 
@@ -284,15 +393,29 @@ const prepararEdicao = (e) => {
   editandoId.value = e.e3_id
 
   Object.assign(form, {
+
     matricula: e.e3_matfunc,
-    assinatura: e.e3_assinatura,
+    nomefunc: e.e3_nomefunc,
     codEpi: e.e3_codipi,
     quantidade: e.e3_quant,
-    dataEntrega: e.e3_dtentreg
-      ? e.e3_dtentreg.substring(0, 10)
-      : '',
+
+    dataEntrega:
+      e.e3_dtentreg
+        ? e.e3_dtentreg.substring(0, 10)
+        : '',
+
     descricao: ''
   })
+
+  const epi =
+    epis.value.find(
+      item =>
+        Number(item.e2_codipi) ===
+        Number(e.e3_codipi)
+    )
+
+  form.descricao =
+    epi?.e2_desc || ''
 }
 
 /* EXCLUIR */
@@ -304,14 +427,20 @@ const excluir = async (e3_id) => {
 
   if (!confirmar) return
 
-  const { error } = await supabase
-    .from('se3')
-    .delete()
-    .eq('e3_id', e3_id)
+  const { error } =
+    await supabase
+      .from('se3')
+      .delete()
+      .eq('e3_id', e3_id)
 
   if (error) {
-    console.error(error.message)
+
+    console.error(
+      error.message
+    )
+
     alert(error.message)
+
     return
   }
 
@@ -324,8 +453,9 @@ const cancelarEdicao = () => {
   editandoId.value = null
 
   Object.assign(form, {
+
     matricula: '',
-    assinatura: '',
+    nomefunc: '',
     codEpi: '',
     descricao: '',
     quantidade: '',
@@ -333,12 +463,15 @@ const cancelarEdicao = () => {
   })
 }
 
-/* FORMATAR DATA */
+/* DATA */
 const formatarData = (data) => {
 
   if (!data) return ''
 
-  return new Date(data).toLocaleDateString('pt-BR')
+  return new Date(data)
+    .toLocaleDateString(
+      'pt-BR'
+    )
 }
 
 /* INIT */
@@ -540,6 +673,5 @@ onMounted(carregar)
     display: block;
     overflow-x: auto;
   }
-
 }
 </style>
