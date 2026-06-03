@@ -28,6 +28,7 @@
                 v-model="form.nome"
                 type="text"
                 id="nome"
+                required
               />
             </div>
 
@@ -38,6 +39,7 @@
                 v-model="form.cpf"
                 type="text"
                 id="cpf"
+                required
               />
             </div>
 
@@ -53,7 +55,7 @@
 
               <input
                 v-model="form.dataDeNascimento"
-                type="text"
+                type="date"
                 id="dataDeNascimento"
               />
             </div>
@@ -80,6 +82,7 @@
                 v-model="form.email"
                 type="email"
                 id="email"
+                required
               />
             </div>
 
